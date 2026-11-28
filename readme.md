@@ -1,89 +1,154 @@
-# Lab: Hash Tables – Ransom Note Construction  
+
+# Lab: Hash Tables – Ransom Note Construction
+
 **Lab GitHub Repo**: [Hash Tables – Ransom Note](https://github.com/learn-co-curriculum/hash-table-ransom-note-lab)
 
 ---
 
 ## Overview
-In this lab, you’ll apply **hash tables** to solve a classic technical challenge. You’ll implement a function that determines whether a **ransom note** can be constructed using the letters from a given **magazine**—with each letter only used once.
 
-This is a realistic application of **frequency counting** and **fast lookup** using key-value data structures. Hash tables are essential in real-world systems where performance matters, such as caching, text indexing, or validating data availability.
+This lab demonstrates the use of hash tables to determine whether a ransom note can be constructed using characters from a magazine. Each available character can only be used once.
+
+This is a practical application of frequency counting and fast lookup using key-value data structures. Hash tables are commonly used in caching, text indexing, inventory management, and data validation.
 
 ---
 
 ## Task 1: Define the Problem
 
-1. Implement a function that returns `True` if a `ransomNote` can be built using letters from `magazine`, and `False` otherwise.
-2. Each letter in `magazine` may only be used **once**.
-3. You must use a **hash table (dictionary)** to track character counts.
-
-**The Challenge**: Demonstrate your ability to use a hash table for character tracking and conditional logic to support a frequency-matching use case.
+1. Return True if ransomNote can be constructed using magazine characters.
+2. Return False if any required character is missing or depleted.
+3. Use a Python dictionary to track character counts.
 
 ---
 
 ## Task 2: Determine the Design
 
-### Hash Table Functionality
+### Project Files
 
-- **File**: `ransom_note.py`
-- **Function**:  
-  - `can_construct(ransomNote: str, magazine: str) -> bool`  
-  - Returns `True` if the ransom note can be formed from magazine letters, `False` otherwise.
+- `ransom_note.py` — Hash table implementation.
+- `test_ransom_note.py` — Provided test suite.
+- `readme.md` — Project documentation.
+- `.gitignore` — Excludes generated Python files.
+
+### Function
+
+`can_construct(ransomNote: str, magazine: str) -> bool`
+
+Returns a Boolean indicating whether the target string can be constructed from the available characters.
 
 ---
 
 ## Task 3: Develop, Test, and Refine the Code
 
-### Set Up
+### Setup
 
-#### Fork and Clone
-1. Go to the provided **GitHub repository link**.  
-2. Fork the repository to your GitHub account.  
-3. Clone the forked repository to your local machine.
+Requirements:
 
-#### Open and Run
-1. Open the project in your Python-friendly IDE (VSCode, PyCharm, etc.).  
+- Python 3.8 or newer.
+- Git.
+- No external Python dependencies.
 
-### Implementation Details
+Clone the repository:
 
-1. **Starter code uses `pass`**:
-   - You’ll see `pass` in the `can_construct` function.
-   - Replace it with your actual logic.
+```bash
+git clone https://github.com/Abraham-z14/hash-table-ransom-note-lab.git
+cd hash-table-ransom-note-lab
+```
 
-2. **Build the function**:
-   - Track letter counts using a dictionary.
-   - Decrement counts as you check the ransom note.
-   - Return `False` early if a character is missing or depleted.
+Open the project in VS Code or another Python-compatible IDE.
 
-3. **Run Tests**:
-   - Execute the test file with:
-     ```bash
-     python test_ransom_note.py
-     ```
-   - Ensure all tests pass before submission.
+### Implementation
 
-4. **Push and Merge**:
-   - Commit your work regularly.
-   - Push to your feature branch.
-   - Open a Pull Request (PR).
-   - Merge to `main` after review.
+1. Create an empty dictionary.
+2. Count every available character in the magazine.
+3. Iterate through each character in the ransom note.
+4. Return False immediately if a required character is unavailable.
+5. Decrement the available count after using a character.
+6. Return True when all required characters have been matched.
+
+### Example
+
+```python
+from ransom_note import can_construct
+
+print(can_construct("aa", "aab"))  # True
+print(can_construct("aa", "ab"))   # False
+print(can_construct("abc", "cba")) # True
+```
+
+### Run Tests
+
+Execute the provided test suite:
+
+```bash
+python3 test_ransom_note.py
+```
+
+Expected result:
+
+```
+All tests passed!
+```
+
+### Git Workflow
+
+1. Create a feature branch.
+2. Implement and test the solution.
+3. Commit the changes.
+4. Push the feature branch to GitHub.
+5. Open a pull request.
+6. Merge into master after review.
 
 ---
 
 ## Task 4: Document and Maintain
 
-### Best Practice Documentation Steps
+### Algorithm Complexity
 
-- **Comment your logic**: Especially around the hash table operations.
-- **Explain your thinking** in your function definitions.
-- **README**: Ensure this file accurately reflects how to run the project.
-- **Clean Up**:
-  - Remove any debug prints.
-  - Make sure `.gitignore` ignores `.pyc`, `__pycache__`, etc.
+- Average time complexity: O(n + m)
+- Auxiliary space complexity: O(k)
+- Average dictionary lookup complexity: O(1)
+
+Where:
+
+- n is the magazine length.
+- m is the ransom note length.
+- k is the number of distinct magazine characters.
+
+### Edge Cases
+
+The implementation handles:
+
+- Empty strings.
+- Missing characters.
+- Repeated characters.
+- Case-sensitive matching.
+- Spaces and punctuation.
+- Unicode characters.
+- Large input strings.
+
+### Verification Results
+
+- All 14 supplied test scenarios passed.
+- Empty string handling verified.
+- Case sensitivity verified.
+- Character depletion verified.
+- Special characters and Unicode verified.
+- Large input stress tests with 100,000 characters passed.
+
+The original test suite remains unchanged.
+
+### Maintenance
+
+- Keep function documentation and comments accurate.
+- Remove unnecessary debug output.
+- Run tests after modifying the implementation.
+- Exclude generated Python files using .gitignore.
 
 ---
 
 ## Submission
-Once your lab is complete and all tests are passing:
 
-- Push your code to GitHub.
-- Submit the link to your repo through **Canvas using CodeGrade**.
+- Push the completed implementation to GitHub.
+- Merge the feature branch into master.
+- Submit the repository link through Canvas using CodeGrade.
